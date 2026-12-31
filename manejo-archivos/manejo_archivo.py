@@ -6,18 +6,24 @@
 # x (Crea archivo nuevo)
 
 
-try:
-   with open("archivo.txt", encoding="utf-8") as f:
-      print(f.readline())
-      print(f.readline())
-except FileNotFoundError:
-   print("No se ha encontrado el archivo")
+from pathlib import Path
+
+archivo = Path(__file__).with_name("archivo.txt")
 
 try:
-   with open("archivo.txt", "a") as f:
-      f.write("\n")
-      f.write("Hola mundo desde write en el with")
-   with open("archivo.txt", "r", encoding="utf-8") as f:
-      print(f.read())
+    with open(archivo, "r", encoding="utf-8") as f:
+        print(f.readline())
+        print(f.readline())
 except FileNotFoundError:
-   print("No se ha encontrado el archivo")
+    with open(archivo, "x", encoding="utf-8"):
+        pass
+    print("No se ha encontrado el archivo; se ha creado.")
+
+try:
+    with open(archivo, "a", encoding="utf-8") as f:
+        f.write("\nHola mundo desde write en el with")
+
+    with open(archivo, "r", encoding="utf-8") as f:
+        print(f.read())
+except OSError as e:
+    print(f"No se pudo usar el archivo: {e}")
