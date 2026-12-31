@@ -1,3 +1,4 @@
+# Clase 29 Manejo de errores con try, except y fin…
 try:
     numero = 10 / 0
 except ZeroDivisionError:
