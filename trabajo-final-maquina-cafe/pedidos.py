@@ -1,4 +1,6 @@
-ARCHIVOS_PEDIDOS = "pedidos.txt"
+from pathlib import Path
+
+ARCHIVOS_PEDIDOS = Path(__file__).with_name("pedidos.txt")
 
 def pedir_cafe():
     print("\n Elige el cafe que prefieras: ")
