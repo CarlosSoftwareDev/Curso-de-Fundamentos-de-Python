@@ -9,7 +9,6 @@ def main():
 
         if opcion == "1":
             pedir_cafe()
-            pass
         elif opcion == "2":
             # ver el historial
             pass

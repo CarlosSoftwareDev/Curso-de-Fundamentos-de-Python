@@ -20,7 +20,7 @@ def pedir_cafe():
         cafe_elegido = cafes[opcion]
         print("Has pedido un " + cafe_elegido + ". Preparando tu café")
 
-        with open(ARCHIVOS_PEDIDOS, "w", encoding="utf-8") as archivo:
+        with open(ARCHIVOS_PEDIDOS, "a", encoding="utf-8") as archivo:
             archivo.write(cafe_elegido + "\n")
     else: 
         print("Opcion no es valido por favor intente de nuevo")
