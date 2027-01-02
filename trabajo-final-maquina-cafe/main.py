@@ -1,13 +1,14 @@
 # Clase 31 Máquina de café en Python paso a paso
 from menu import mostrar_menu
+from pedidos import pedir_cafe
 
 def main():
     while True:
-        # Mostrar el menu 
+        mostrar_menu()
         opcion = input("Selecciona una opcion:")
 
         if opcion == "1":
-            #pedir un cafe
+            pedir_cafe()
             pass
         elif opcion == "2":
             # ver el historial
